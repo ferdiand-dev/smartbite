@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMARTBITE – Campus Food, Made Easy</title>
+<meta name="claude:search" content="SMARTBITE is a front-end prototype of a Ghanaian campus food ordering and delivery startup. Visitors browse Ghanaian meals, filter by vendor, fill a cart, estimate delivery fees and place a sample order. It has a dark green and lime design, FAQ, sample reviews and an admin dashboard concept. Similar to Bolt Food or Glovo.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff;--bg2:#f3f8ee;--card:#fff;--ink:#10241a;--mute:#5a6d62;--line:#dfe8d9;--g:#0b3d2a;--g2:#145a3d;--lime:#b6f23a;--limeink:#0b3d2a;--sh:0 8px 30px rgba(11,61,42,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1912;--bg2:#0f2219;--card:#122a1f;--ink:#eef6ea;--mute:#9db3a5;--line:#1e3a2c;--sh:0 8px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1912;--bg2:#0f2219;--card:#122a1f;--ink:#eef6ea;--mute:#9db3a5;--line:#1e3a2c;--sh:0 8px 30px rgba(0,0,0,.4)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--g);z-index:60}
+h1,h2,h3{line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.alt{background:var(--bg2)}
+.tag{display:inline-block;background:var(--lime);color:var(--limeink);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.sec-h{margin:12px 0 8px;font-size:clamp(1.7rem,4vw,2.4rem)}
+.sub{color:var(--mute);max-width:620px;margin:0 0 32px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:99px;padding:12px 24px;background:var(--lime);color:var(--limeink);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(182,242,58,.4)}
+.btn.dark{background:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--g);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:.02em;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo i{font-style:normal;background:var(--lime);color:var(--limeink);width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.logo b{color:var(--lime)}
+.links{display:flex;gap:18px;margin-left:auto;align-items:center}
+.links a{text-decoration:none;font-size:.92rem;opacity:.9}.links a:hover{opacity:1;color:var(--lime)}
+.cartbtn{position:relative;background:var(--lime);color:var(--limeink);border:0;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer;font:inherit;font-weight:700}
+.cartbtn span{background:var(--g);color:#fff;border-radius:99px;padding:0 7px;margin-left:6px;font-size:.8rem}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;margin-left:auto}
+@media(max-width:860px){.burger{display:block}.links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--g);flex-direction:column;padding:16px 20px 20px;align-items:flex-start}.links.open{display:flex}.cartbtn{margin-left:0}nav .wrap>.cartbtn{margin-left:auto}.burger{margin-left:0}}
+.hero{background:radial-gradient(900px 500px at 85% 20%,#1d7a4f 0,transparent 60%),linear-gradient(135deg,#072a1c,#0b3d2a 60%,#145a3d);color:#fff;padding:80px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin:16px 0}.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{font-size:1.1rem;opacity:.88;max-width:520px}
+.search{display:flex;background:#fff;border-radius:99px;padding:6px;margin:26px 0 18px;max-width:520px;box-shadow:var(--sh)}
+.search input{flex:1;border:0;outline:0;padding:10px 18px;font:inherit;background:transparent;color:#10241a;min-width:0}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}.stats b{display:block;font-size:1.5rem;color:var(--lime)}.stats small{opacity:.75}
+.plate{position:relative;height:380px}
+.plate div{position:absolute;display:grid;place-items:center;border-radius:50%;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:fl 6s ease-in-out infinite}
+.p1{width:250px;height:250px;font-size:7rem;background:linear-gradient(135deg,#f7c948,#e07b1a);left:20%;top:5%}
+.p2{width:130px;height:130px;font-size:3.6rem;background:var(--lime);right:6%;top:0;animation-delay:-2s!important}
+.p3{width:150px;height:150px;font-size:4.2rem;background:#fff;left:0;bottom:0;animation-delay:-4s!important}
+.p4{width:110px;height:110px;font-size:3rem;background:#145a3d;right:14%;bottom:6%;animation-delay:-1s!important}
+@keyframes fl{50%{transform:translateY(-14px) rotate(3deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.plate{height:260px;transform:scale(.7);margin:-20px 0 -30px}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem;transition:.15s}
+.chip.on,.chip:hover{background:var(--g);color:#fff;border-color:var(--g)}
+.filters select,.field input,.field select{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:12px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .2s;animation:up .5s both}
+.card:hover{transform:translateY(-4px)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.img{height:150px;display:grid;place-items:center;font-size:4.5rem;position:relative}
+.img small{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;padding:3px 10px;border-radius:99px}
+.card .b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.05rem}.card p{margin:0;color:var(--mute);font-size:.88rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:800;color:var(--g2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--lime)}}
+:root[data-theme="dark"] .price{color:var(--lime)}
+.add{padding:8px 16px;font-size:.85rem}
+.card.off{opacity:.55}.card.off .add{background:var(--line);color:var(--mute);pointer-events:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--g);color:var(--lime);font-weight:800;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:.9rem}.field input,.field select{width:100%}
+.big{font-size:2rem;font-weight:800;color:var(--g2)}
+:root[data-theme="dark"] .big{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .big{color:var(--lime)}}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.rev blockquote{margin:0}.stars{color:#e0a800;letter-spacing:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:var(--mute)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.kpi div{background:var(--g);color:#fff;border-radius:16px;padding:16px}.kpi b{display:block;font-size:1.6rem;color:var(--lime)}
+.pill{padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--lime);color:var(--limeink)}
+.pill.off{background:var(--line);color:var(--mute)}
+.sm{padding:5px 12px;font-size:.78rem}
+footer{background:var(--g);color:#fff;padding:48px 0 28px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer small{display:block;opacity:.7;margin-top:28px;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:70}.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:80;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .e{font-size:1.8rem}.item .n{flex:1;font-size:.92rem}.item small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+.df{padding:16px 20px;border-top:1px solid var(--line);background:var(--bg2)}
+.df .field{margin-bottom:10px}.df .field input,.df .field select{padding:8px 12px}
+.line{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute)}.line.t{color:var(--ink);font-weight:800;font-size:1.1rem;margin:6px 0 10px}
+.err{color:#d33;font-size:.82rem;min-height:1.1em;margin:0 0 6px}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:90;padding:20px}.modal.on{display:grid}
+.modal .panel{max-width:440px;width:100%;text-align:center;animation:up .4s both;max-height:90vh;overflow:auto}
+.ok{font-size:3rem}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,80px);background:var(--g);color:#fff;padding:10px 20px;border-radius:99px;z-index:100;transition:.3s;border:1px solid var(--lime)}.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:none}
+.hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:#fff;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;z-index:5;pointer-events:none;display:none;transition:opacity .4s;animation:fl 2.4s ease-in-out infinite;text-shadow:0 2px 8px #000}
+.has3d #gl,.has3d .hint{display:block}
+.has3d header,.has3d section,.has3d footer{position:relative;z-index:1}
+.has3d section,.has3d section.alt{background:transparent;padding:44px 0}
+.has3d section>.wrap{width:calc(100% - 24px);padding:34px 28px;border-radius:28px;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.has3d .alt>.wrap{background:var(--bg2);background:color-mix(in srgb,var(--bg2) 90%,transparent)}
+.has3d .hero{background:linear-gradient(90deg,rgba(6,40,27,.88),rgba(6,40,27,.1));min-height:100svh;display:grid;align-content:center;padding:60px 0}
+.has3d .hero>.wrap{grid-template-columns:1fr;padding:0 20px;width:100%}
+.has3d .plate{display:none}
+@media(max-width:800px){.has3d .hero{align-content:start;background:linear-gradient(180deg,rgba(6,40,27,.92),rgba(6,40,27,.25))}.has3d section>.wrap{padding:24px 16px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div class="hint" id="hint">Scroll to explore ↓</div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>🍴</i>SMART<b>BITE</b></a>
+<div class="links" id="links">
+<a href="#menu">Menu</a><a href="#how">How it works</a><a href="#delivery">Delivery</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#admin">Admin concept</a><a href="#contact">Contact</a>
+</div>
+<button class="cartbtn" onclick="openCart()" aria-label="Open cart">🛒 Cart<span id="cc">0</span></button>
+<button class="burger" onclick="links.classList.toggle('open')" aria-label="Menu">☰</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<span class="tag">Campus Food, Made Easy</span>
+<h1>Good Food.<br><em>Less Waiting.</em></h1>
+<p>SMARTBITE connects university students and workers with nearby restaurants and food vendors. Pick your favourite Ghanaian meal, order in a few taps, and skip the queue.</p>
+<form class="search" onsubmit="event.preventDefault();doSearch()">
+<input id="hs" placeholder="Search meals or restaurants…" aria-label="Search meals or restaurants"><button class="btn dark" type="submit">Search</button></form>
+<a class="btn" href="#menu">Order Now →</a> <a class="btn ghost" href="#how">How it works</a>
+<div class="stats"><div><b>6</b><small>Sample vendors</small></div><div><b>30 min</b><small>Target delivery</small></div><div><b>GH₵ 5+</b><small>Delivery from</small></div></div>
+</div>
+<div class="plate" aria-hidden="true"><div class="p1">🍛</div><div class="p2">🍗</div><div class="p3">🥙</div><div class="p4">🥤</div></div>
+</div></header>
+
+<section id="menu"><div class="wrap">
+<span class="tag">Menu</span><h2 class="sec-h">Popular Ghanaian favourites</h2>
+<p class="sub">Browse meals, pick a vendor, and add to your cart. Illustrations are placeholders for real food photography.</p>
+<div class="filters" id="cats"></div>
+<div class="filters"><label>Vendor: <select id="vsel"></select></label><label>Sort: <select id="sort"><option value="">Featured</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option></select></label><input id="q" placeholder="Search menu…" aria-label="Search menu"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+<span class="tag">How it works</span><h2 class="sec-h">From craving to doorstep in 4 steps</h2><p class="sub"></p>
+<div class="steps">
+<div class="step"><i>1</i><h3>Browse</h3><p>Explore meals from vendors near your campus or workplace.</p></div>
+<div class="step"><i>2</i><h3>Add to cart</h3><p>Choose your food and drinks, adjust quantities, see your bill.</p></div>
+<div class="step"><i>3</i><h3>Place order</h3><p>Enter your name, phone number and delivery spot.</p></div>
+<div class="step"><i>4</i><h3>Enjoy</h3><p>A rider brings it to you. Less waiting, more eating.</p></div>
+</div></div></section>
+
+<section id="delivery"><div class="wrap two">
+<div><span class="tag">Delivery fee calculator</span><h2 class="sec-h">Know your fee before you order</h2>
+<p class="sub">An illustrative pricing model: GH₵ 4.00 base plus GH₵ 1.50 per km, with a rush surcharge at peak lunch hours. Real pricing would be set per partner area.</p></div>
+<div class="panel">
+<div class="field"><label for="km">Distance from vendor: <b id="kmv">2</b> km</label><input type="range" id="km" min="0.5" max="10" step="0.5" value="2"></div>
+<div class="field"><label><input type="checkbox" id="rush"> Peak hour (12–2pm), adds GH₵ 2.00</label></div>
+<div class="big" id="fee">GH₵ 7.00</div><small style="color:var(--mute)">Estimated delivery fee</small>
+</div></div></section>
+
+<section class="alt" id="about"><div class="wrap two">
+<div><span class="tag">About</span><h2 class="sec-h">Built for campus life</h2>
+<p>SMARTBITE is a Ghanaian food ordering and delivery startup concept for university students and workers. Long queues between lectures and meetings waste time, and many great vendors never reach beyond their stall.</p>
+<p>We put local restaurants and food vendors in one simple app-like experience, so you get hot, affordable food and vendors get more customers.</p></div>
+<div class="steps" style="grid-template-columns:1fr 1fr">
+<div class="step"><h3>🎓 Students</h3><p>Affordable meals between lectures.</p></div>
+<div class="step"><h3>💼 Workers</h3><p>Lunch at your desk, on time.</p></div>
+<div class="step"><h3>🍲 Vendors</h3><p>New customers, simple order tools.</p></div>
+<div class="step"><h3>🛵 Riders</h3><p>Flexible local delivery jobs.</p></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap">
+<span class="tag">Sample content</span><h2 class="sec-h">What customers could say</h2>
+<p class="sub">These testimonials are fictional sample content for design purposes, not real customers.</p>
+<div class="rev">
+<div class="panel"><div class="stars">★★★★★</div><blockquote>“Ordered waakye between lectures and never left the library steps. Sample review.”</blockquote><small>Ama, Student (sample)</small></div>
+<div class="panel"><div class="stars">★★★★★</div><blockquote>“Lunch at my desk, no traffic stress. Sample review.”</blockquote><small>Kofi, Office worker (sample)</small></div>
+<div class="panel"><div class="stars">★★★★☆</div><blockquote>“Love the banku and tilapia. Would like more drinks. Sample review.”</blockquote><small>Efua, Lecturer (sample)</small></div>
+</div></div></section>
+
+<section class="alt" id="admin"><div class="wrap">
+<span class="tag">Admin dashboard concept</span><h2 class="sec-h">Manage orders and vendors</h2>
+<p class="sub">A concept view with sample data. Orders you place on this page appear here. Toggle a vendor closed and its meals become unavailable in the menu. Nothing is saved after you leave the page.</p>
+<div class="kpi"><div><b id="k1">0</b>Orders</div><div><b id="k2">GH₵ 0</b>Sales (sample)</div><div><b id="k3">0</b>Open vendors</div><div><b id="k4">0</b>Pending</div></div>
+<div class="two">
+<div class="panel scroll"><h3>Orders</h3><table><thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="ot"></tbody></table></div>
+<div class="panel scroll"><h3>Vendors</h3><table><thead><tr><th>Vendor</th><th>Zone</th><th>Status</th></tr></thead><tbody id="vt"></tbody></table></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:780px">
+<span class="tag">FAQ</span><h2 class="sec-h">Frequently asked questions</h2><p class="sub"></p>
+<details><summary>Is this a live service?</summary><p>No. This is a front-end prototype. Orders are not sent to any restaurant and nobody will be delivered to.</p></details>
+<details><summary>Can I pay online?</summary><p>Payments are not implemented. A real version would add Mobile Money and card payments through a licensed provider, plus pay on delivery.</p></details>
+<details><summary>Is there live rider tracking?</summary><p>No GPS tracking is active in this prototype. It is a planned feature.</p></details>
+<details><summary>Are the restaurants real?</summary><p>Vendor names and prices are sample data created for this demo.</p></details>
+<details><summary>How is the delivery fee calculated?</summary><p>The sample model uses a base fee plus a per-kilometre rate. Try the calculator above.</p></details>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<div class="cols">
+<div><div class="logo">SMART<b>BITE</b></div><p style="opacity:.8">Campus Food, Made Easy.</p></div>
+<div><h3>Contact (sample)</h3><p>📍 Accra, Ghana<br>📞 +233 00 000 0000<br>✉️ hello@smartbite.example</p></div>
+<div><h3>Explore</h3><p><a href="#menu">Menu</a><br><a href="#how">How it works</a><br><a href="#faq">FAQ</a></p></div>
+<div><h3>Partner with us</h3><p>Vendor or rider? Contact details above are placeholders for the prototype.</p></div>
+</div>
+<small>© 2026 SMARTBITE. Prototype for demonstration: no real payments, GPS tracking or restaurant integrations are active.</small>
+</div></footer>
+
+<div class="shade" id="shade" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<div class="dh"><h3>Your cart</h3><button class="chip" onclick="closeAll()">Close ✕</button></div>
+<div class="db" id="items"></div>
+<div class="df" id="co">
+<div class="field"><input id="nm" placeholder="Full name" autocomplete="name"></div>
+<div class="field"><input id="ph" placeholder="Phone (e.g. 024 123 4567)" inputmode="tel" autocomplete="tel"></div>
+<div class="field"><input id="loc" placeholder="Delivery location (hall, hostel, office)"></div>
+<div class="field"><select id="zone"><option value="1">On campus (about 1 km)</option><option value="3">Near campus (about 3 km)</option><option value="6">Off campus (about 6 km)</option></select></div>
+<div class="line"><span>Subtotal</span><span id="st"></span></div>
+<div class="line"><span>Delivery</span><span id="df"></span></div>
+<div class="line t"><span>Total</span><span id="tt"></span></div>
+<p class="err" id="err"></p>
+<button class="btn dark" style="width:100%" onclick="submitOrder()">Place order (pay on delivery, demo)</button>
+</div></aside>
+
+<div class="modal" id="modal"><div class="shade on" onclick="closeModal()"></div><div class="panel" style="position:relative;z-index:91">
+<div class="ok">✅</div><h2 style="margin:8px 0">Order confirmed!</h2>
+<p>Thanks, <b id="mn"></b>. Your order <b id="mid"></b> has been received.</p>
+<div id="msum" style="text-align:left;font-size:.9rem;margin:12px 0"></div>
+<p style="color:var(--mute);font-size:.85rem">Estimated time: 30–45 minutes (sample). This is a prototype: no vendor was contacted and no payment was taken.</p>
+<button class="btn dark" onclick="closeModal()">Done</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const V=[{id:"m",n:"Auntie Muni’s Kitchen",z:"Main Campus",o:1},{id:"b",n:"Legon Banku Spot",z:"Hall Road",o:1},{id:"f",n:"Fufu Corner",z:"Market Junction",o:1},{id:"g",n:"Campus Grill",z:"Student Centre",o:1},{id:"p",n:"Golden Crust Bakery",z:"Main Gate",o:1},{id:"s",n:"Sobo & Fresh",z:"Library Walk",o:1}];
+const M=[
+{id:1,n:"Jollof Rice with Chicken",v:"m",c:"Rice",p:45,e:"🍛",bg:"#e07b1a,#f7c948",d:"Smoky party-style jollof, grilled chicken, shito and salad."},
+{id:2,n:"Waakye",v:"m",c:"Rice",p:35,e:"🍚",bg:"#6b2d1f,#b5532e",d:"Rice and beans with spaghetti, gari, egg and spicy shito."},
+{id:3,n:"Fried Rice",v:"m",c:"Rice",p:40,e:"🥘",bg:"#c9a227,#f0d667",d:"Veggie fried rice with fried chicken and fresh pepper."},
+{id:4,n:"Banku & Tilapia",v:"b",c:"Local",p:60,e:"🐟",bg:"#2e7d5b,#7fd1a3",d:"Fermented corn and cassava banku, grilled tilapia, hot pepper."},
+{id:5,n:"Banku & Okro",v:"b",c:"Local",p:38,e:"🥣",bg:"#3a7d2a,#9ad45a",d:"Banku with rich okro stew, fish and meat."},
+{id:6,n:"Fufu with Light Soup",v:"f",c:"Local",p:50,e:"🍲",bg:"#b4501d,#f08a4b",d:"Pounded fufu with goat meat light soup."},
+{id:7,n:"Chicken Shawarma",v:"g",c:"Fast Food",p:30,e:"🌯",bg:"#8a5a2b,#d9a05b",d:"Grilled chicken, veggies and garlic sauce in a warm wrap."},
+{id:8,n:"Beef Burger",v:"g",c:"Fast Food",p:42,e:"🍔",bg:"#a33a1a,#e6743e",d:"Beef patty, cheese, lettuce, tomato and house sauce."},
+{id:9,n:"Meat Pie",v:"p",c:"Bakery",p:12,e:"🥧",bg:"#b9822f,#efc572",d:"Flaky pastry filled with seasoned minced beef."},
+{id:10,n:"Sobolo (500ml)",v:"s",c:"Drinks",p:10,e:"🍹",bg:"#7a1230,#c8304f",d:"Chilled hibiscus drink with ginger and cloves."},
+{id:11,n:"Fresh Pineapple Juice",v:"s",c:"Drinks",p:15,e:"🍍",bg:"#e0a800,#f7dc5a",d:"Blended fresh daily, no added sugar."}];
+const O=[{id:"SB-1001",c:"Ama K.",t:85,s:"Delivered"},{id:"SB-1002",c:"Kwesi A.",t:62,s:"Preparing"},{id:"SB-1003",c:"Efua D.",t:47,s:"Pending"}];
+const ST=["Pending","Preparing","On the way","Delivered"];
+const $=id=>document.getElementById(id);const cart={};let cat="All",seq=1004,tt;
+const gh=n=>"GH₵ "+n.toFixed(2);
+const fee=(km,r)=>4+1.5*km+(r?2:0);
+function vendor(id){return V.find(v=>v.id===id)}
+function renderCats(){const cs=["All",...new Set(M.map(m=>m.c))];$("cats").innerHTML=cs.map(c=>`<button class="chip ${c===cat?"on":""}" onclick="cat='${c}';renderCats();renderMenu()">${c}</button>`).join("");}
+function renderMenu(){const q=$("q").value.toLowerCase(),vf=$("vsel").value,so=$("sort").value;
+let l=M.filter(m=>(cat==="All"||m.c===cat)&&(!vf||m.v===vf)&&(!q||(m.n+m.d+vendor(m.v).n).toLowerCase().includes(q)));
+if(so)l.sort((a,b)=>so==="a"?a.p-b.p:b.p-a.p);
+$("grid").innerHTML=l.length?l.map((m,i)=>{const v=vendor(m.v);return `<div class="card ${v.o?"":"off"}" style="animation-delay:${i*40}ms"><div class="img" style="background:linear-gradient(135deg,${m.bg})">${m.e}<small>${v.o?v.n:"Closed"}</small></div><div class="b"><h3>${m.n}</h3><p>${m.d}</p><div class="row"><span class="price">${gh(m.p)}</span><button class="btn add" onclick="add(${m.id})">${v.o?"Add +":"Unavailable"}</button></div></div></div>`}).join(""):`<div class="empty">No meals found. Try another search or filter.</div>`;}
+function renderVsel(){const cur=$("vsel").value;$("vsel").innerHTML='<option value="">All vendors</option>'+V.map(v=>`<option value="${v.id}">${v.n}${v.o?"":" (closed)"}</option>`).join("");$("vsel").value=cur;}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1600);}
+function add(id){const m=M.find(x=>x.id===id);if(!vendor(m.v).o)return;cart[id]=(cart[id]||0)+1;renderCart();toast(m.n+" added to cart");}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart();}
+function sub(){return Object.entries(cart).reduce((s,[id,q])=>s+M.find(m=>m.id==id).p*q,0)}
+function renderCart(){const ids=Object.keys(cart);$("cc").textContent=ids.reduce((s,i)=>s+cart[i],0);
+$("items").innerHTML=ids.length?ids.map(id=>{const m=M.find(x=>x.id==id);return `<div class="item"><span class="e">${m.e}</span><div class="n">${m.n}<small>${vendor(m.v).n} · ${gh(m.p)}</small></div><div class="qty"><button onclick="chg(${id},-1)" aria-label="Decrease">−</button><b>${cart[id]}</b><button onclick="chg(${id},1)" aria-label="Increase">+</button></div></div>`}).join(""):`<p class="empty">Your cart is empty. Add something tasty!</p>`;
+const s=sub(),d=ids.length?fee(+$("zone").value,false):0;$("st").textContent=gh(s);$("df").textContent=gh(d);$("tt").textContent=gh(s+d);}
+function openCart(){renderCart();$("drawer").classList.add("on");$("shade").classList.add("on");}
+function closeAll(){$("drawer").classList.remove("on");$("shade").classList.remove("on");}
+function closeModal(){$("modal").classList.remove("on");}
+function submitOrder(){const n=$("nm").value.trim(),p=$("ph").value.replace(/[\s-]/g,""),l=$("loc").value.trim();let e="";
+if(!Object.keys(cart).length)e="Add at least one meal first.";
+else if(n.length<2)e="Please enter your name.";
+else if(!/^(\+233|0)\d{9}$/.test(p))e="Enter a valid Ghana phone number, e.g. 0241234567.";
+else if(l.length<3)e="Please enter your delivery location.";
+$("err").textContent=e;if(e)return;
+const s=sub(),d=fee(+$("zone").value,false),id="SB-"+(seq++);
+const lines=Object.entries(cart).map(([i,q])=>q+" × "+M.find(m=>m.id==i).n).join("\n");
+O.unshift({id,c:n,t:s+d,s:"Pending"});
+$("mn").textContent=n;$("mid").textContent=id;
+const sm=$("msum");sm.textContent="";lines.split("\n").forEach(t=>{const x=document.createElement("div");x.textContent=t;sm.appendChild(x)});
+const x=document.createElement("div");x.style.cssText="margin-top:8px;font-weight:700";x.textContent="Total (incl. delivery): "+gh(s+d)+" · To: "+l;sm.appendChild(x);
+for(const k in cart)delete cart[k];["nm","ph","loc"].forEach(i=>$(i).value="");
+renderCart();renderAdmin();closeAll();$("modal").classList.add("on");}
+function renderAdmin(){$("ot").innerHTML=O.map((o,i)=>`<tr><td>${o.id}</td><td></td><td>${gh(o.t)}</td><td><select data-i="${i}" onchange="O[this.dataset.i].s=this.value;renderAdmin()">${ST.map(s=>`<option ${s===o.s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("");
+[...$("ot").rows].forEach((r,i)=>r.cells[1].textContent=O[i].c);
+$("vt").innerHTML=V.map((v,i)=>`<tr><td>${v.n}</td><td>${v.z}</td><td><button class="pill sm ${v.o?"":"off"}" style="border:0;cursor:pointer" onclick="V[${i}].o=!V[${i}].o;renderAdmin();renderVsel();renderMenu()">${v.o?"Open":"Closed"}</button></td></tr>`).join("");
+$("k1").textContent=O.length;$("k2").textContent=gh(O.reduce((s,o)=>s+o.t,0));$("k3").textContent=V.filter(v=>v.o).length+"/"+V.length;$("k4").textContent=O.filter(o=>o.s==="Pending").length;}
+function doSearch(){$("q").value=$("hs").value;cat="All";$("vsel").value="";renderCats();renderMenu();$("menu").scrollIntoView();}
+function calc(){$("kmv").textContent=$("km").value;$("fee").textContent=gh(fee(+$("km").value,$("rush").checked));}
+["q"].forEach(i=>$(i).addEventListener("input",renderMenu));$("vsel").onchange=renderMenu;$("sort").onchange=renderMenu;
+$("km").oninput=calc;$("rush").onchange=calc;$("zone").onchange=renderCart;
+document.querySelectorAll(".links a").forEach(a=>a.onclick=()=>$("links").classList.remove("open"));
+renderCats();renderVsel();renderMenu();renderCart();renderAdmin();calc();
+</script>
+<script>
+(function(){
+if(typeof THREE==="undefined"||typeof gsap==="undefined"||typeof ScrollTrigger==="undefined"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var R;try{R=new THREE.WebGLRenderer({canvas:$("gl"),antialias:innerWidth>800,powerPreference:"high-performance"})}catch(e){return}
+gsap.registerPlugin(ScrollTrigger);
+const mob=()=>innerWidth<800,PI=Math.PI,V3=THREE.Vector3;
+R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.25:1.75));R.setSize(innerWidth,innerHeight,false);
+R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),bg=new THREE.Color("#06281b");S.background=bg;S.fog=new THREE.Fog(bg,18,70);
+const cam=new THREE.PerspectiveCamera(mob()?62:50,innerWidth/innerHeight,.1,120);
+S.add(new THREE.HemisphereLight(0xdfffe6,0x0a2e1f,.7));
+const sun=new THREE.DirectionalLight(0xfff0d0,1.5);sun.castShadow=true;sun.shadow.mapSize.set(mob()?1024:2048,mob()?1024:2048);
+const sc=sun.shadow.camera;sc.left=sc.bottom=-16;sc.right=sc.top=16;sc.near=1;sc.far=60;sun.shadow.bias=-.0005;S.add(sun,sun.target);
+const lime=new THREE.PointLight(0xb6f23a,1.2,22);S.add(lime);
+const mt=(c,r=.6,m=0,e=0,o=1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e,transparent:o<1,opacity:o});
+const mesh=(g,m,p=[0,0,0])=>{const x=new THREE.Mesh(g,m);x.position.set(...p);x.castShadow=x.receiveShadow=true;return x};
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(300,400),mt(0x0e3a28,.85));gnd.rotation.x=-PI/2;gnd.position.set(0,-2,-60);gnd.receiveShadow=true;S.add(gnd);
+const st=[0,1,2,3,4].map(i=>{const g=new THREE.Group();g.position.z=-30*i;S.add(g);return g});
+const Cy=THREE.CylinderGeometry,Sp=THREE.SphereGeometry,Bx=THREE.BoxGeometry;
+/* Scene 1: hero plate */
+const hero=new THREE.Group();st[0].add(hero);
+hero.add(mesh(new Cy(2.4,2.2,.18,48),mt(0xf4f4ef,.3,.1),[0,-.9,0]));
+const rice=mesh(new Sp(1.5,32,16,0,PI*2,0,PI/2),mt(0xe0801a,.8),[0,-.8,0]);rice.scale.y=.7;hero.add(rice);
+[-.7,.7].forEach((x,k)=>{const d=new THREE.Group();d.add(mesh(new Cy(.22,.16,1.3,16),mt(0x6b3a1a,.7)));d.add(mesh(new Sp(.3,16,12),mt(0x6b3a1a,.7),[0,.7,0]));d.position.set(x,.15,k?.6:-.3);d.rotation.set(1.2,0,k?.8:-.8);hero.add(d)});
+for(let k=0;k<5;k++){const a=k*1.25;hero.add(mesh(new Sp(.2,12,10),mt(0xd0301a,.4),[Math.cos(a)*1.7,-.75,Math.sin(a)*1.7]))}
+hero.add(mesh(new THREE.TorusGeometry(.5,.14,12,24),mt(0xb6f23a,.5,0,0x2a4a00),[1.2,-.7,1.3]));
+/* Scene 2: floating menu ring */
+function burger(){const g=new THREE.Group();g.add(mesh(new Cy(1,.9,.35,32),mt(0xd9a05b),[0,-.5,0]),mesh(new Cy(1.05,1.05,.3,32),mt(0x5a2d17,.9),[0,-.15,0]),mesh(new Cy(1.15,1.15,.08,32),mt(0x4cae2e),[0,.05,0]));const t=mesh(new Sp(1.05,32,16,0,PI*2,0,PI/2),mt(0xd9a05b),[0,.1,0]);t.scale.y=.7;g.add(t);return g}
+function cup(){const g=new THREE.Group();g.add(mesh(new Cy(.75,.55,1.7,24),mt(0xc8304f,.15,0,0,.85)),mesh(new Cy(.06,.06,1.4,8),mt(0xb6f23a),[.2,1.1,0]));return g}
+function pie(){const g=new THREE.Group(),p=mesh(new Sp(1,24,12,0,PI*2,0,PI/2),mt(0xe0a640,.7));p.scale.set(1.4,.8,1);g.add(p,mesh(new Cy(1.4,1.4,.1,24),mt(0xc98a2a),[0,-.05,0]));return g}
+function wrap(){const g=new THREE.Group(),w=mesh(new Cy(.6,.4,2,20),mt(0xd9a05b));w.rotation.z=.4;g.add(w,mesh(new Sp(.45,12,10),mt(0x4cae2e),[-.5,1,0]));return g}
+function bowl(){const g=new THREE.Group(),m=mt(0xb4501d,.6);m.side=THREE.DoubleSide;g.add(mesh(new Sp(1.1,32,16,0,PI*2,PI/2,PI/2),m,[0,.2,0]));const s=mesh(new THREE.CircleGeometry(1.05,32),mt(0xf08a4b,.4),[0,-.1,0]);s.rotation.x=-PI/2;g.add(s,mesh(new Sp(.5,16,12),mt(0xf4f4ef),[0,.1,0]));return g}
+const ring=new THREE.Group();st[1].add(ring);
+[burger(),cup(),pie(),wrap(),bowl()].forEach((o,k)=>{const a=k/5*2*PI;o.position.set(Math.cos(a)*5,.3,Math.sin(a)*5);o.userData.k=k;ring.add(o)});
+/* Scene 3: delivery road */
+st[2].add(mesh(new Bx(26,.1,3.2),mt(0x14201a,.9),[0,-1.95,0]));
+for(let k=0;k<9;k++)st[2].add(mesh(new Bx(1,.04,.12),mt(0xb6f23a,.5,0,0x6a9a10),[-10+k*2.5,-1.88,0]));
+[-8,-3,3,8].forEach((x,k)=>{const h=2.5+k*.8;st[2].add(mesh(new Cy(.6,.6,h,24),mt(0x145a3d,.5),[x,-2+h/2,-3.5]),mesh(new Cy(.7,.7,.12,24),mt(0xb6f23a,.4,0,0x4a7a00),[x,-2+h,-3.5]))});
+const rider=new THREE.Group(),wheels=[];st[2].add(rider);rider.position.y=-1.4;
+rider.add(mesh(new Bx(1.6,.5,.6),mt(0xb6f23a,.4),[0,0,0]),mesh(new Bx(.9,.9,.9),mt(0x0b3d2a,.5),[-.9,.5,0]),mesh(new Bx(.1,.8,.5),mt(0x222),[.9,.4,0]));
+[-.7,.7].forEach(x=>{const w=mesh(new Cy(.35,.35,.2,16).rotateX(PI/2),mt(0x111,.8),[x,-.2,0]);wheels.push(w);rider.add(w)});
+/* Scene 4: campus */
+const campus=new THREE.Group();st[3].add(campus);
+for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){if(!i&&!j)continue;const h=1+Math.abs(Math.sin(i*12.9+j*78.2))*3.5;campus.add(mesh(new Bx(2,h,2),mt([0x145a3d,0x0e4a32,0x1d6b4a][(i+j+9)%3],.6),[i*3.2,-2+h/2,j*3.2]))}
+campus.add(mesh(new Cy(1.2,1.4,8,24),mt(0xf4f4ef,.3),[0,2,0]),mesh(new Sp(.6,16,12),mt(0xb6f23a,.4,0,0x6a9a10),[0,6.4,0]));
+/* Scene 5: portal and orbs */
+const portal=mesh(new THREE.TorusGeometry(3.5,.18,16,80),mt(0xb6f23a,.3,0,0x6a9a10));portal.position.y=.5;st[4].add(portal);
+const orbG=new Sp(.18,10,8),orbM=mt(0xb6f23a,.4,0,0x6a9a10),orbs=[];
+for(let k=0;k<36;k++){const o=new THREE.Mesh(orbG,orbM),a=k*2.4,r=3+(k%7);o.position.set(Math.cos(a)*r,Math.sin(k)*3,Math.sin(a)*r-2);o.userData.y=o.position.y;st[4].add(o);orbs.push(o)}
+/* Camera path */
+const pc=new THREE.CatmullRomCurve3([[0,1.2,9],[-4,3,-21],[6,2.5,-52],[-6,7,-78],[0,1.5,-113]].map(a=>new V3(...a)));
+const lc=new THREE.CatmullRomCurve3([[0,0,0],[0,.5,-30],[0,-.5,-60],[0,0,-90],[0,0,-120]].map(a=>new V3(...a)));
+const A=["top","menu","how","about","reviews"],C=["#06281b","#0b3d2a","#0a3a30","#103b22","#06281b"];
+let tgt=0,cur=0,offs=[],mx=0;
+const meas=()=>{offs=A.map(id=>$(id).getBoundingClientRect().top+scrollY)};
+function upd(){const y=scrollY+innerHeight*.35;let i=0;while(i<4&&y>=offs[i+1])i++;let f=i>=4?0:Math.min(1,Math.max(0,(y-offs[i])/(offs[i+1]-offs[i])));f=f*f*(3-2*f);tgt=Math.min(1,(i+f)/4);$("hint").style.opacity=scrollY>80?0:1}
+function place(){hero.position.set(mob()?0:2.6,mob()?-1.2:.1,0);hero.scale.setScalar(mob()?.7:1)}
+function rs(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=mob()?62:50;cam.updateProjectionMatrix();place()}
+addEventListener("resize",rs);addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+document.body.classList.add("has3d");place();meas();upd();
+new ResizeObserver(()=>{meas();upd()}).observe(document.body);
+ScrollTrigger.create({start:0,end:"max",onUpdate:upd});
+A.forEach((id,i)=>{const c=new THREE.Color(C[i]);ScrollTrigger.create({trigger:"#"+id,start:"top 55%",end:"bottom 55%",onToggle:s=>s.isActive&&gsap.to(bg,{r:c.r,g:c.g,b:c.b,duration:1.2})});
+if(i)gsap.fromTo(st[i].scale,{x:.4,y:.4,z:.4},{x:1,y:1,z:1,ease:"none",scrollTrigger:{trigger:"#"+id,start:"top bottom",end:"top 40%",scrub:true}})});
+const sct=(t,s,e)=>({trigger:t,start:s,end:e,scrub:1});
+gsap.to(hero.rotation,{y:PI*2,ease:"none",scrollTrigger:sct("#top","top top","bottom top")});
+gsap.to(ring.rotation,{y:PI*2,ease:"none",scrollTrigger:sct("#menu","top bottom","bottom top")});
+gsap.fromTo(rider.position,{x:-10},{x:10,ease:"none",scrollTrigger:sct("#how","top 70%","bottom 30%")});
+gsap.fromTo(campus.rotation,{y:-.3},{y:.3,ease:"none",scrollTrigger:sct("#about","top bottom","bottom top")});
+const clk=new THREE.Clock(),pp=new V3(),lp=new V3(),off=new V3(6,12,5);let fr=0,acc=0;
+function loop(){requestAnimationFrame(loop);if(document.hidden)return;
+const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
+if(fr<90){acc+=dt;if(++fr===90&&acc/90>.028){R.setPixelRatio(1);R.shadowMap.enabled=false;S.traverse(o=>o.material&&(o.material.needsUpdate=true))}}
+cur+=(tgt-cur)*(1-Math.pow(.001,dt));const p=Math.min(.9999,cur);
+pc.getPoint(p,pp);lc.getPoint(p,lp);cam.position.copy(pp);cam.position.x+=Math.sin(t*.3)*.15+mx*.5;cam.position.y+=Math.cos(t*.25)*.08;cam.lookAt(lp);
+sun.target.position.copy(lp);sun.position.copy(lp).add(off);lime.position.copy(lp).add(new V3(0,3,2));
+hero.position.y+=0;hero.children[0].position.y=-.9+Math.sin(t)*.06;
+ring.children.forEach(o=>{o.rotation.y+=dt*.6;o.position.y=.3+Math.sin(t*1.2+o.userData.k)*.3});
+wheels.forEach(w=>w.rotation.z=-rider.position.x*2.5);
+portal.rotation.x=t*.3;portal.rotation.y=t*.2;
+orbs.forEach((o,k)=>o.position.y=o.userData.y+Math.sin(t+k)*.4);
+R.render(S,cam)}
+loop();
+})();
+</script>
+</body>
+</html>
